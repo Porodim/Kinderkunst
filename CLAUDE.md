@@ -71,7 +71,7 @@ Hintergrund: Früher entstand ohne Absprache eine komplett neue Oberfläche, mit
 
 ## Code-Aufbau (seit M1)
 
-- `app/server/` Node.js ohne Fremdpakete (`node:http`, `node:sqlite`), eine Aufgabe pro Datei: `start.js` → `app.js` → `routen/*.js`; `datenbank.js` + `migrationen/NNN_*.sql`; `ablage.js` (Dateien); `anmeldung.js` (Ingress).
+- `app/server/` Node.js ohne Fremdpakete (`node:http`, `node:sqlite`), eine Aufgabe pro Datei: `start.js` → `app.js` → `routen/*.js`; `datenbank.js` + `migrationen/NNN_*.sql`; `ablage.js` (Dateien); `anmeldung.js` (Ingress); `nas-export.js` (Werke auf die NAS für Sicherung und Bilderrahmen, Format in `docs/ARCHITEKTUR.md` A10, nur gemeinsam mit dem Rahmen ändern).
 - `app/web/` Oberfläche ohne Build-Schritt: `index.html`, `css/` (Look aus `alt/`), `js/ansichten/` (eine Datei pro Seite), `js/bausteine/` (wiederverwendbare Teile). Alle Adressen **relativ** (Ingress-Pfad).
 - `app/test/` mit `node:test`; `npm test` muss grün sein. GitHub Actions (`.github/workflows/pruefen.yml`) testet unter Node 24 und baut beide Docker-Images.
 - `kinderkunst-test/` HA-Add-on (Testkanal) und `kinderkunst/` (echte Daten, `KANAL=echt`), beide bauen den Code per `git clone` aus dem Branch in `ARG QUELLE_REF` (Dockerfile). Kein `build.yaml` (seit Supervisor 2026.04 veraltet).

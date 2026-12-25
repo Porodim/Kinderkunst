@@ -12,7 +12,7 @@ const MAX_BYTES = 20 * 1024 * 1024;
 const SICHERUNG_ABSTAND_MS = 15 * 60 * 1000;
 const SICHERUNGEN_BEHALTEN = 200;
 
-export function registriereAtelier(router, { db }) {
+export function registriereAtelier(router, { db, nasExport }) {
   const lies = db.prepare(`SELECT z.revision, z.daten, z.geaendert_am, b.anzeigename AS geaendert_von
     FROM atelier_zustand z LEFT JOIN benutzer b ON b.id = z.geaendert_von WHERE z.familie_id = ?`);
   const letzteSicherung = db.prepare('SELECT gesichert_am FROM atelier_sicherung WHERE familie_id = ? ORDER BY gesichert_am DESC LIMIT 1');
@@ -63,6 +63,7 @@ export function registriereAtelier(router, { db }) {
       return ist + 1;
     });
     if (ergebnis === null) return sendeJson(res, 409, { fehler: 'Inzwischen auf einem anderen Gerät geändert', ...aktuell(benutzer.familie_id) });
+    nasExport.anstossen();
     sendeJson(res, 200, { revision: ergebnis });
   });
 

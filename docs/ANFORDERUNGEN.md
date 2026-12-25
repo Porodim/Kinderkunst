@@ -91,6 +91,7 @@ Hier liegt laut Entwickler das größte Defizit. Diese Punkte sind beim Code-Rev
 | B-10 | Mengengerüst: 2 Kinder × ~150 Werke/Jahr × ~4 MB ≈ **1–2 GB pro Jahr**. Galerie bleibt bei 2.000 Werken flüssig. | M |
 | B-11 | Audio als Datei (z. B. AAC/Opus), Länge sichtbar, max. ca. 3 Minuten. | M |
 | B-12 | Der Export rechnet aus dem **Original + Bearbeitungsparametern** in Druckauflösung, nie aus Vorschaubildern. | M |
+| B-13 | **NAS-Export:** Alle Kunstwerke liegen zusätzlich als Bilddateien mit Verzeichnis auf der NAS der Familie, als Sicherungskopie und für den digitalen Bilderrahmen. Nur App → NAS, abschaltbar. | S |
 
 ## 6. Bildbearbeitung (Begradigen & Freistellen)
 

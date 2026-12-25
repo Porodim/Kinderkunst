@@ -2,6 +2,10 @@
 
 Die Versionsnummer ist der Zeitpunkt der Veröffentlichung: Jahr.Monat.Tag.Uhrzeit.
 
+## 2026.12.25.2154
+
+- Eure Kunstwerke können jetzt zusätzlich auf der NAS im Heimnetz abgelegt werden, als Sicherungskopie und für den digitalen Bilderrahmen. An der Bedienung ändert sich nichts.
+
 ## 2026.11.27.1812
 
 - Kunstwerke ohne Titel: Der Hinweis „Benennen“ ist jetzt eine schmale Zeile und auch im dunklen Modus gut lesbar.

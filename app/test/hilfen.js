@@ -15,10 +15,11 @@ export async function starteTestServer(env = {}) {
   const basis = `http://127.0.0.1:${server.address().port}`;
   return {
     basis,
+    app,
     datenDir,
     async stopp() {
       await new Promise((r) => server.close(r));
-      app.beenden();
+      await app.beenden();
       app.db.close();
       fs.rmSync(datenDir, { recursive: true, force: true });
     },

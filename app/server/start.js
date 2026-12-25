@@ -4,7 +4,7 @@ import { ladeKonfiguration } from './konfiguration.js';
 import { erzeugeApp } from './app.js';
 
 const konfiguration = ladeKonfiguration();
-const { behandle, db } = erzeugeApp(konfiguration);
+const { behandle, db, beenden: beendeApp } = erzeugeApp(konfiguration);
 const server = http.createServer(behandle);
 // Große Uploads über langsame Mobilverbindungen nicht abbrechen.
 server.requestTimeout = 30 * 60 * 1000;
@@ -18,7 +18,9 @@ server.listen(konfiguration.port, konfiguration.host, () => {
 
 function beenden() {
   console.log('Kinderkunst wird beendet …');
-  server.close(() => {
+  const appBeendet = beendeApp();
+  server.close(async () => {
+    await appBeendet;
     db.close();
     process.exit(0);
   });
