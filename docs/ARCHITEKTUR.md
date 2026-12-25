@@ -14,7 +14,7 @@ Dieses Dokument regelt, **wie** die App betrieben wird. Was sie können soll, st
 | A1 | Die App ist ein **normaler Docker-Container**. Das Home-Assistant-Add-on ist nur eine Hülle darum (V-03). | Später ohne Umbau auch auf einem anderen Server lauffähig. |
 | A2 | Betrieb als **Home-Assistant-Add-on** mit **Ingress**. Anmeldung über den HA-Benutzer, kein zweites Passwort (R-03). | Beide Eltern haben schon HA-Zugang. Die Benutzerkennung wird aus den Ingress-Headern gelesen; **die genauen Header beim Bau prüfen**, nicht annehmen. |
 | A3 | **Speicher:** SQLite für Metadaten, Dateien (Originale, Vorschauen, Audio) in einem Ordner im Add-on-Datenverzeichnis. Dateiablage hinter einer Schnittstelle (V-04). | Beides liegt automatisch im HA-Backup (B-07, B-08). Keine Fremd-Cloud (N-04). |
-| A4 | **Zwei Kanäle:** ein Add-on „Kinderkunst (Test)“ mit erfundenen Daten und ein Add-on „Kinderkunst“ mit dem echten Archiv. Getrennte Datenordner. | Ein fehlerhafter Test gefährdet nie die echten Bilder. |
+| A4 | **Ein Add-on „Kinderkunst“** mit dem echten Archiv (Entscheidung des Entwicklers 25.12.2026). Es ist das umbenannte frühere „Kinderkunst (Test)“ und behält dessen Kennung `kinderkunst_test`, weil daran der Datenordner hängt. Bis dahin waren zwei Kanäle geplant. | Die Familie nutzt nur eine App, und ihre Bilder lagen schon im Test-Add-on. Ausprobiert wird in der Vorschau, vor Updates schützt das Home-Assistant-Backup. |
 | A5 | **Fernzugriff** über den vorhandenen Cloudflare-Zugang, wie bei den bisherigen Add-ons. | Vorhanden und erprobt. HTTPS ist damit gegeben, was für das Mikrofon Pflicht ist (N-02). |
 | A6 | **Das Repo ist die Quelle der Wahrheit.** Änderungen auf `main` bzw. per Pull Request, von dort wird auf HA ausgerollt. Release-Notizen in `CHANGELOG.md`. | Nachvollziehbar, und die Weiterarbeit braucht keine lokale Entwicklungsumgebung. |
 | A7 | **Tech-Stack:** Node.js (LTS) im Container. Server mit den eingebauten Modulen `node:http` und `node:sqlite`, vorerst **ohne Fremdpakete**. Bilder ab M2 mit **sharp**, Seiten-Export ab M6 mit **@napi-rs/canvas**. Oberfläche Vanilla-JS mit ES-Modulen, **kein Build-Schritt**. Details `REVIEW-ALT.md` Abschnitt 6. Freigegeben 24.11.2026. | Alte Bild- und Seitenlogik ist JavaScript und wird wiederverwendet; ein Code für Vorschau und Druck. Eingebaute Module statt Fastify/better-sqlite3: weniger Abhängigkeiten, schlanker auf dem Pi. |
@@ -62,6 +62,6 @@ kinderkunst/
 ├─ docs/             Anforderungen, Architektur, Review der alten App
 ├─ alt/              alte App, unverändert
 ├─ app/              Anwendung (Backend, Frontend, Dockerfile)
-│  └─ testdaten/     erfundene Beispieldaten für den Testkanal
+│  └─ testdaten/     erfundene Beispieldaten für Tests
 └─ addon/            Home-Assistant-Hülle (Konfiguration, Symbole, Übersetzungen)
 ```

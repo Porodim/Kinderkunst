@@ -2,11 +2,15 @@
 
 Das Archiv für die Kunstwerke eurer Kinder: Fotos, Entstehungsdatum, Alter, Geschichten als Text und Tonaufnahme, Tags.
 
-Neue Funktionen bitte zuerst im Add-on **„Kinderkunst (Test)“** ausprobieren. Hier liegen eure echten Daten.
+Das Add-on hieß früher „Kinderkunst (Test)“. Es ist dasselbe, alle Bilder und Alben sind geblieben.
 
 ## Öffnen
 
 „Kinderkunst“ in der Seitenleiste von Home Assistant, auch in der Companion-App. Angemeldet seid ihr über euer Home-Assistant-Konto.
+
+## Technik-Test
+
+Unter der Adresse der App mit dem Zusatz `/technik` prüft ihr Hochladen, Mikrofon, Kamera, Anmeldung und freien Speicher.
 
 ## Daten und Backup
 

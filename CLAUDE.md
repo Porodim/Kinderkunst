@@ -56,7 +56,7 @@ Hintergrund: Früher entstand ohne Absprache eine komplett neue Oberfläche, mit
 - Vor jeder Sitzung `git pull` und `CHANGELOG.md` lesen.
 - Kleine Dokumentations-Änderungen direkt auf `main`. Größere Umbauten auf einem Branch `feature/<name>` und per Pull Request.
 - Strukturänderungen (Dateien verschoben, Framework gewechselt) im Changelog ausdrücklich vermerken.
-- **Versionen mit Datumsstempel** (`JJJJ.MM.TT.HHMM`, Wunsch der Nutzerin vom 26.11.2026). Bei jeder Änderung, die in die App soll, vor dem Push `node werkzeuge/version-setzen.mjs "…"` ausführen: setzt die Version in beiden Add-ons und `app/package.json` und schreibt Release-Notizen in `kinderkunst*/CHANGELOG.md`, die Home Assistant beim Update anzeigt. Notizen kurz, in Alltagssprache, ohne persönliche Daten. `npm test` prüft, dass alles zusammenpasst.
+- **Versionen mit Datumsstempel** (`JJJJ.MM.TT.HHMM`, Wunsch der Nutzerin vom 26.11.2026). Bei jeder Änderung, die in die App soll, vor dem Push `node werkzeuge/version-setzen.mjs "…"` ausführen: setzt die Version im Add-on und in `app/package.json` und schreibt Release-Notizen in `kinderkunst/CHANGELOG.md`, die Home Assistant beim Update anzeigt. Notizen kurz, in Alltagssprache, ohne persönliche Daten. `npm test` prüft, dass alles zusammenpasst.
 - **Transparenz:** `README.md` beschreibt das Projekt als privat (nur zum Testen online, ohne Lizenz) und legt offen, dass es mit KI entwickelt wird. Bei Änderungen an diesen Punkten mitpflegen.
 
 ### Entwicklungsablauf (seit 24.11.2026)
@@ -74,7 +74,7 @@ Hintergrund: Früher entstand ohne Absprache eine komplett neue Oberfläche, mit
 - `app/server/` Node.js ohne Fremdpakete (`node:http`, `node:sqlite`), eine Aufgabe pro Datei: `start.js` → `app.js` → `routen/*.js`; `datenbank.js` + `migrationen/NNN_*.sql`; `ablage.js` (Dateien); `anmeldung.js` (Ingress); `nas-export.js` (Werke auf die NAS für Sicherung und Bilderrahmen, Format in `docs/ARCHITEKTUR.md` A10, nur gemeinsam mit dem Rahmen ändern).
 - `app/web/` Oberfläche ohne Build-Schritt: `index.html`, `css/` (Look aus `alt/`), `js/ansichten/` (eine Datei pro Seite), `js/bausteine/` (wiederverwendbare Teile). Alle Adressen **relativ** (Ingress-Pfad).
 - `app/test/` mit `node:test`; `npm test` muss grün sein. GitHub Actions (`.github/workflows/pruefen.yml`) testet unter Node 24 und baut beide Docker-Images.
-- `kinderkunst-test/` HA-Add-on (Testkanal) und `kinderkunst/` (echte Daten, `KANAL=echt`), beide bauen den Code per `git clone` aus dem Branch in `ARG QUELLE_REF` (Dockerfile). Kein `build.yaml` (seit Supervisor 2026.04 veraltet).
+- `kinderkunst/` HA-Add-on mit den echten Daten (`KANAL=echt`, das einzige seit 25.12.2026; Kennung `kinderkunst_test` **nie ändern**, daran hängen die Daten). Baut den Code per `git clone` aus dem Branch in `ARG QUELLE_REF` (Dockerfile). Kein `build.yaml` (seit Supervisor 2026.04 veraltet).
 - Gemeinsame Logik für Browser und Server liegt in `app/web/js/` (z. B. `alter.js`, `exif.js`); der Server importiert sie von dort.
 - Vorschaubilder mit **sharp** (`server/vorschauen.js`), optional geladen: ohne sharp (z. B. in Claudes Umgebung) liefert der Server das Original. Die sharp-Tests laufen in GitHub Actions.
 - Aus `alt/index.html` werden Logik und Grafiken **umgezogen**, nicht neu erfunden (`docs/REVIEW-ALT.md` Abschnitt 5).

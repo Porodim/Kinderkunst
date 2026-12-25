@@ -5,9 +5,9 @@
 //
 // Die Version ist Datum und Uhrzeit in deutscher Zeit: JJJJ.MM.TT.HHMM, z. B. 2026.11.26.0815.
 // Geändert werden:
-//   - kinderkunst/config.yaml und kinderkunst-test/config.yaml (Home Assistant erkennt daran das Update)
+//   - kinderkunst/config.yaml (Home Assistant erkennt daran das Update)
 //   - app/package.json (der Server meldet die Version unter api/status)
-//   - kinderkunst/CHANGELOG.md und kinderkunst-test/CHANGELOG.md (Home Assistant zeigt sie als Release-Notizen)
+//   - kinderkunst/CHANGELOG.md (Home Assistant zeigt sie als Release-Notizen)
 // Notizen in Alltagssprache für die Familie schreiben. Keine Namen, Daten oder anderen persönlichen Angaben.
 
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
@@ -15,7 +15,7 @@ import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const WURZEL = join(dirname(fileURLToPath(import.meta.url)), '..');
-const ADDONS = ['kinderkunst', 'kinderkunst-test'];
+const ADDONS = ['kinderkunst'];
 const KOPF = '# Änderungen\n\nDie Versionsnummer ist der Zeitpunkt der Veröffentlichung: Jahr.Monat.Tag.Uhrzeit.\n';
 
 export function datumsVersion(zeit = new Date()) {
