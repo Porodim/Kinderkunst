@@ -1,8 +1,9 @@
 # Home-Assistant-Add-on „Kinderkunst“ – das echte Archiv der Familie (ARCHITEKTUR A4).
-# Eigener Datenordner, getrennt vom Testkanal „Kinderkunst (Test)“.
+# Die Kennung (slug) heißt weiter kinderkunst_test, weil an ihr der Datenordner in Home Assistant hängt: Das Add-on hieß
+# früher „Kinderkunst (Test)“. Nie ändern, sonst fängt die App bei einer neuen Installation leer an.
 name: "Kinderkunst"
-version: "2026.12.25.2154"
-slug: kinderkunst
+version: "2026.12.25.2204"
+slug: kinderkunst_test
 description: "Archiv und Fotobuch für die Kunstwerke eurer Kinder"
 url: "https://github.com/porodim/kinderkunst"
 arch:

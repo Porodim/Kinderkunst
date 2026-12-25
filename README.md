@@ -14,17 +14,17 @@ Familien-App zum Archivieren von Kinderkunstwerken und Bauwerken (Bilder, Lego, 
 - **Code, Dokumente und Grafiken entstehen großteils mit Claude**, einem KI-Assistenten von Anthropic. Die ursprüngliche App (`alt/`) entstand in Gesprächen auf claude.ai, die Weiterentwicklung läuft mit Claude Code. Commits von Claude tragen den Autor „Claude“ bzw. die Zeile „Co-Authored-By: Claude“.
 - **Menschen entscheiden.** Idee, Gestaltung und Wünsche kommen von der Familie. Jede Änderung wird vom Entwickler geprüft und per Pull Request übernommen; Änderungen an Aussehen und Bedienung erst nach Zustimmung der Hauptnutzerin (siehe `CLAUDE.md`).
 - **Keine KI in der App selbst.** Fotos und Aufnahmen werden an keine KI und keinen anderen Dienst geschickt. „Automatisch verbessern“ ist gewöhnliche Bildbearbeitung im Browser.
-- KI-geschriebener Code kann Fehler enthalten. Deshalb gibt es automatische Tests (`npm test`, GitHub Actions) und einen Testkanal in Home Assistant.
+- KI-geschriebener Code kann Fehler enthalten. Deshalb gibt es automatische Tests (`npm test`, GitHub Actions) und eine Vorschau zum Ausprobieren.
 
 ## Versionen
 
-Die Versionsnummer ist ein Datumsstempel: `Jahr.Monat.Tag.Uhrzeit`, z. B. `2026.11.26.0748`. Home Assistant zeigt bei einem Update die Release-Notizen aus `kinderkunst/CHANGELOG.md` bzw. `kinderkunst-test/CHANGELOG.md`. Neue Version setzen:
+Die Versionsnummer ist ein Datumsstempel: `Jahr.Monat.Tag.Uhrzeit`, z. B. `2026.11.26.0748`. Home Assistant zeigt bei einem Update die Release-Notizen aus `kinderkunst/CHANGELOG.md`. Neue Version setzen:
 
 ```sh
 node werkzeuge/version-setzen.mjs "Was ist neu, in Alltagssprache" "Noch etwas"
 ```
 
-Das Skript setzt die Version in beiden Add-ons und in `app/package.json` und schreibt die Notizen. `npm test` prüft, dass alles zusammenpasst. Das ausführliche Entwicklungsprotokoll steht in `CHANGELOG.md` im Hauptordner.
+Das Skript setzt die Version im Add-on und in `app/package.json` und schreibt die Notizen. `npm test` prüft, dass alles zusammenpasst. Das ausführliche Entwicklungsprotokoll steht in `CHANGELOG.md` im Hauptordner.
 
 ## Aufbau
 
@@ -37,16 +37,15 @@ Das Skript setzt die Version in beiden Add-ons und in `app/package.json` und sch
 | `docs/` | Anforderungen, Architektur, Review der alten App |
 | `CHANGELOG.md` | Änderungsprotokoll |
 | `app/` | Die Anwendung: `atelier/` (die App), `server/` (Node.js), `test/`; `web/` ruht |
-| `kinderkunst-test/` | Home-Assistant-Add-on „Kinderkunst (Test)“ |
 | `kinderkunst/` | Home-Assistant-Add-on „Kinderkunst“ (echte Daten) |
 | `werkzeuge/` | Vorschau-Seite, Grafiken, `version-setzen.mjs` |
 | `alt/` | Bisherige App (unverändert) |
 
-## In Home Assistant installieren (Testkanal)
+## In Home Assistant installieren
 
 1. Einstellungen → Add-ons → Add-on Store → ⋮ → **Repositories** → `https://github.com/porodim/kinderkunst` hinzufügen.
-2. „Kinderkunst (Test)“ installieren (wird auf dem Raspberry Pi gebaut, dauert einige Minuten) und starten.
-3. In der Seitenleiste „Kinderkunst Test“ öffnen.
+2. „Kinderkunst“ installieren (wird auf dem Raspberry Pi gebaut, dauert einige Minuten) und starten.
+3. In der Seitenleiste „Kinderkunst“ öffnen.
 
 ## Ohne Home Assistant starten
 

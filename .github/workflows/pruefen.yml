@@ -31,7 +31,7 @@ jobs:
       - name: Add-on-Image wie auf Home Assistant (aarch64, ohne Zusatzargumente wie der Supervisor)
         uses: docker/build-push-action@v6
         with:
-          context: kinderkunst-test
+          context: kinderkunst
           platforms: linux/arm64
           push: false
           build-args: |

@@ -1,4 +1,4 @@
-// Versionen mit Datumsstempel: beide Add-ons und der Server tragen dieselbe Version,
+// Versionen mit Datumsstempel: das Add-on und der Server tragen dieselbe Version,
 // und für jede Version gibt es Release-Notizen, die Home Assistant anzeigt.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -19,7 +19,7 @@ test('Datumsversion in deutscher Zeit', () => {
 test('Add-ons und Server haben dieselbe Version mit Release-Notizen', () => {
   const paket = JSON.parse(lies('app/package.json')).version;
   assert.match(paket, FORM);
-  for (const addon of ['kinderkunst', 'kinderkunst-test']) {
+  for (const addon of ['kinderkunst']) {
     const version = lies(`${addon}/config.yaml`).match(/^version: "(.*)"$/m)[1];
     assert.equal(version, paket, `${addon}/config.yaml`);
     const erste = lies(`${addon}/CHANGELOG.md`).match(/^## (.+)$/m);

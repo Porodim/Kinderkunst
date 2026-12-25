@@ -64,5 +64,5 @@ Die früher geplanten Meilensteine M3–M6 gehen in A2–A4 auf.
 | Branch (Zweig) | Eine Arbeitskopie im Repo, an der gebaut wird, ohne die fertige Fassung zu stören. |
 | Pull Request | Ein geschnürtes Paket von Änderungen mit Beschreibung, das dein Mann prüft. |
 | Merge | Das Paket wird in die fertige Fassung übernommen. |
-| Add-on | Eine App, die auf eurem Home-Assistant-Rechner läuft. Es gibt zwei: „Kinderkunst (Test)“ zum Ausprobieren und „Kinderkunst“ mit euren echten Daten. |
+| Add-on | Eine App, die auf eurem Home-Assistant-Rechner läuft. Sie heißt „Kinderkunst“ und enthält eure echten Daten. |
 | Vorschau | Die Seite „Kinderkunst Vorschau“ bei Claude zum Ausprobieren ohne Home Assistant. |

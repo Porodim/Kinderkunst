@@ -2,6 +2,11 @@
 
 Die Versionsnummer ist der Zeitpunkt der Veröffentlichung: Jahr.Monat.Tag.Uhrzeit.
 
+## 2026.12.25.2204
+
+- Die App heißt jetzt einfach „Kinderkunst“, ohne „Test“. Alle Bilder und Alben bleiben erhalten.
+- Eure Kunstwerke werden als Kopie auf der NAS abgelegt und erscheinen auf dem digitalen Bilderrahmen.
+
 ## 2026.12.25.2154
 
 - Eure Kunstwerke können jetzt zusätzlich auf der NAS im Heimnetz abgelegt werden, als Sicherungskopie und für den digitalen Bilderrahmen. An der Bedienung ändert sich nichts.
