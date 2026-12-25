@@ -7,7 +7,7 @@ Familien-App zum Archivieren von Kinderkunstwerken und Bauwerken (Bilder, Lego, 
 - **Für den privaten Gebrauch unserer Familie.** Kein Produkt, kein Support, keine Gewähr.
 - **Nur zum Testen online.** Das Repository ist zeitweise öffentlich sichtbar, damit Home Assistant das Add-on installieren kann. Das ist keine Veröffentlichung. Ob die App später öffentlich freigegeben wird, ist offen.
 - **Keine Lizenz.** Damit sind alle Rechte vorbehalten. Wer den Code nutzen oder weitergeben möchte, fragt bitte vorher.
-- **Keine persönlichen Daten im Repository.** Fotos, Namen und Aufnahmen liegen nur auf unserem Home-Assistant-Rechner. Alle Beispieldaten hier sind erfunden.
+- **Keine persönlichen Daten im Repository.** Fotos, Namen und Aufnahmen liegen nur auf unserem Home-Assistant-Rechner und, wenn eingeschaltet, als Kopie auf unserer eigenen NAS. Alle Beispieldaten hier sind erfunden.
 
 ## Mit KI entwickelt
 

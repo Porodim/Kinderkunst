@@ -1,7 +1,7 @@
 # Home-Assistant-Add-on „Kinderkunst (Test)“ – Testkanal mit erfundenen Daten (ARCHITEKTUR A4).
 # Eigener Datenordner, getrennt vom späteren Add-on „Kinderkunst“ mit dem echten Archiv.
 name: "Kinderkunst (Test)"
-version: "2026.11.27.1812"
+version: "2026.12.25.2154"
 slug: kinderkunst_test
 description: "Testkanal der Kinderkunst-App – bitte nur erfundene Testdaten verwenden"
 url: "https://github.com/porodim/kinderkunst"
@@ -17,3 +17,11 @@ panel_title: "Kinderkunst Test"
 panel_admin: false
 # Add-on wird für das Backup kurz angehalten, damit Datenbank und Dateien zusammenpassen (B-08).
 backup: cold
+# NAS-Export (B-13): Home Assistant bindet den Ordner als Netzwerkspeicher unter /share ein. Leer = kein Export.
+map:
+  - type: share
+    read_only: false
+options:
+  nas_ordner: ""
+schema:
+  nas_ordner: str?

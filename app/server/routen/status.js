@@ -5,7 +5,7 @@ import { ingressKopfzeilen } from '../anmeldung.js';
 import { schemaVersion } from '../datenbank.js';
 import { hatSharp } from '../vorschauen.js';
 
-export function registriereStatus(router, { db, ablage, konfiguration, version }) {
+export function registriereStatus(router, { db, ablage, konfiguration, version, nasExport }) {
   const medienStand = db.prepare(
     'SELECT COUNT(*) AS anzahl, COALESCE(SUM(groesse), 0) AS bytes FROM medium WHERE familie_id = ? AND geloescht_am IS NULL',
   );
@@ -24,6 +24,7 @@ export function registriereStatus(router, { db, ablage, konfiguration, version }
       datenbank: { schema: schemaVersion(db), medien: { ...medienStand.get(benutzer.familie_id) } },
       speicher: ablage.speicherplatz(),
       vorschaubilder: hatSharp(),
+      nasExport: nasExport.stand(),
     });
   });
 }

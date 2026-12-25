@@ -36,6 +36,7 @@ function status() {
     datenbank: { schema: 3, medien: { anzahl: daten.medien.length, bytes } },
     speicher: { frei: Math.max(0, 500 * 1024 * 1024 - bytes), gesamt: 500 * 1024 * 1024 },
     vorschaubilder: false,
+    nasExport: { aktiv: false, zuletzt: null, werke: 0, fehler: null },
   };
 }
 

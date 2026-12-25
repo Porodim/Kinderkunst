@@ -16,6 +16,7 @@ import { registriereWerke, leerePapierkorb } from './routen/werke.js';
 import { registriereStorys } from './routen/storys.js';
 import { registriereAtelier } from './routen/atelier.js';
 import { erzeugeVorschauen } from './vorschauen.js';
+import { erzeugeNasExport } from './nas-export.js';
 
 const PAKET = JSON.parse(fs.readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'package.json'), 'utf8'));
 
@@ -26,6 +27,7 @@ export function erzeugeApp(konfiguration) {
   const benutzerVon = erzeugeAnmeldung(db, konfiguration);
   const router = erzeugeRouter();
   const kontext = { db, ablage, konfiguration, vorschauen: erzeugeVorschauen(ablage), version: PAKET.version };
+  kontext.nasExport = erzeugeNasExport(kontext);
   registriereStatus(router, kontext);
   registriereMedien(router, kontext);
   registriereKinder(router, kontext);
@@ -57,5 +59,10 @@ export function erzeugeApp(konfiguration) {
     }
   }
 
-  return { behandle, db, beenden: () => clearInterval(papierkorbTakt) };
+  async function beenden() {
+    clearInterval(papierkorbTakt);
+    await kontext.nasExport.beenden();
+  }
+
+  return { behandle, db, kontext, nasExport: kontext.nasExport, beenden };
 }
